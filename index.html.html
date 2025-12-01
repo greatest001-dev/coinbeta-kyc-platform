@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure KYC Portal - Invest smart, diversify wide, grow wealth securely">
+    <title>KYC Portal - COINBETA</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <style>
+        /* Critical CSS for deployment */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('./assets/images/background.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+        
+        /* Mobile background fix */
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+        
+        /* Ensure content sections have good readability */
+        .hero, .why-kyc, .features, .process, .security, .faq, .contact {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(8px) !important;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3rem 1rem;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.25) !important;
+            backdrop-filter: blur(15px) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        /* Navigation */
+        .nav__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+        
+        .nav__logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .nav__menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav__link {
+            text-decoration: none;
+            color: #87ceeb !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+        
+        .nav__link:hover {
+            color: #4682b4 !important;
+            background: rgba(248, 250, 252, 0.1);
+        }
+        
+        /* White headings */
+        .why-kyc__title, 
+        .features__title, 
+        .process__title, 
+        .security__title,
+        .faq__title,
+        .contact__title {
+            color: #ffffff !important;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: bold;
+        }
+        
+        /* Form labels */
+        .form__label {
+            color: #ffffff !important;
+            font-weight: 500;
+        }
+        
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero__title {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .hero__description {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero__buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .hero__button {
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .hero__button--primary {
+            background: linear-gradient(135deg, #2c5aa0, #1e40af);
+            color: white;
+        }
+        
+        .hero__button--secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero__button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Grid layouts */
+        .why-kyc__grid,
+        .features__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit,
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .benefit__icon,
+        .feature__icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit__title,
+        .feature__title {
+            color: #ffffff;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .benefit__description,
+        .feature__description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        /* Process steps */
+        .process__steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .step__number {
+            background: linear-gradient(135deg, #2c5aa0, #1e40af);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .step__title {
+            color: #ffffff;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .step__description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        /* Security section special styling */
+        .security__content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .security__text p {
+            font-size: 1.25rem !important;
+            line-height: 1.6;
+            color: #ffff00 !important; /* Yellow text */
+            margin-bottom: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .security__button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #2c5aa0, #1e40af);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .security__button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .security__img {
+            max-width: 200px;
+            border-radius: 12px;
+        }
+        
+        /* FAQ */
+        .faq__items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq__item {
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .faq__question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .faq__answer {
+            padding: 0 1.5rem 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        /* Contact form */
+        .contact__form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+        
+        .form__group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form__input,
+        .form__textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .form__input::placeholder,
+        .form__textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .form__button {
+            background: linear-gradient(135deg, #2c5aa0, #1e40af);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .form__button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Social links */
+        .contact__social {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .contact__social a {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact__social a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .nav__menu {
+                display: none;
+            }
+            
+            .hero__title {
+                font-size: 2rem;
+            }
+            
+            .hero__buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .security__content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .why-kyc__grid,
+            .features__grid,
+            .process__steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <h1 class="nav__logo">COINBETA</h1>
+                <ul class="nav__menu">
+                    <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="#why-kyc" class="nav__link">Why KYC</a></li>
+                    <li class="nav__item"><a href="#features" class="nav__link">Features</a></li>
+                    <li class="nav__item"><a href="#process" class="nav__link">Process</a></li>
+                    <li class="nav__item"><a href="#faq" class="nav__link">FAQ</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+                <button class="nav__toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero__container">
+                <h1 class="hero__title">Invest smart, diversify wide, grow wealth securely</h1>
+                <p class="hero__description">Invest smartly, manage risk wisely, embrace innovation, diversify assets, and build lasting wealth through disciplined crypto and financial strategies.</p>
+                <div class="hero__buttons">
+                    <a href="https://kyc-verification-pi.vercel.app/" target="_blank" rel="noopener noreferrer" class="hero__button hero__button--primary">Start KYC Process</a>
+                    <a href="https://dashboard-kyc.vercel.app" target="_blank" rel="noopener noreferrer" class="hero__button hero__button--secondary">View Investor Dashboard</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Complete KYC Section -->
+        <section id="why-kyc" class="why-kyc">
+            <div class="why-kyc__container">
+                <h2 class="why-kyc__title">Why Complete Your KYC?</h2>
+                <div class="why-kyc__grid">
+                    <div class="benefit">
+                        <div class="benefit__icon">✅</div>
+                        <h3 class="benefit__title">Compliance</h3>
+                        <p class="benefit__description">Meets regulatory requirements, safeguarding both you and the company against financial risks.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit__icon">🔐</div>
+                        <h3 class="benefit__title">Enhanced Security</h3>
+                        <p class="benefit__description">Your documents are encrypted and stored as private files with strict role-based access permissions.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit__icon">👤</div>
+                        <h3 class="benefit__title">Full Transparency</h3>
+                        <p class="benefit__description">Track your status, documents, and financial returns in real-time through a dedicated investor dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="features__container">
+                <h2 class="features__title">Features Built for Modern Investors</h2>
+                <div class="features__grid">
+                    <div class="feature">
+                        <div class="feature__icon">🔒</div>
+                        <h3 class="feature__title">Institution‑Grade Security</h3>
+                        <p class="feature__description">Multi‑layer protection with cold storage, advanced end-to-end encryption. Regular third‑party audits to reassure investors their assets are safeguarded against breaches.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">📊</div>
+                        <h3 class="feature__title">Real‑Time Market Intelligence</h3>
+                        <p class="feature__description">Live price feeds, volatility alerts, and AI‑driven analytics. Investors gain actionable insights instantly, helping them capitalize on opportunities and minimize risks.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">🗂</div>
+                        <h3 class="feature__title">Comprehensive Portfolio Management</h3>
+                        <p class="feature__description">Unified dashboard showing holdings across multiple wallets and exchanges. Clear profit/loss tracking, diversification analysis, and performance benchmarking against market indices.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">⚙️</div>
+                        <h3 class="feature__title">Automated Wealth Growth Tools</h3>
+                        <p class="feature__description">Staking, yield farming, and recurring investment options built in. Enables passive income streams while investors focus on long‑term strategy.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">✅</div>
+                        <h3 class="feature__title">Regulatory Compliance & Transparency</h3>
+                        <p class="feature__description">Full KYC/AML integration, transparent fee structures, and auditable transaction logs. Builds trust by aligning with global financial standards and ensuring accountability.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">🌐</div>
+                        <h3 class="feature__title">User‑Centric Experience</h3>
+                        <p class="feature__description">Intuitive interface with customizable dashboards, light/dark themes, and multilingual support. Mobile‑first design ensures investors can monitor and act on their portfolios anytime, anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="process">
+            <div class="process__container">
+                <h2 class="process__title">Complete KYC verification to Complete withdrawal approval</h2>
+                <div class="process__steps">
+                    <div class="step">
+                        <div class="step__number">1</div>
+                        <h3 class="step__title">Identity Verification</h3>
+                        <p class="step__description">Submit your government-issued ID and personal information for identity confirmation and compliance verification.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step__number">2</div>
+                        <h3 class="step__title">Address Confirmation</h3>
+                        <p class="step__description">Provide proof of address with recent utility bills or bank statements for residence verification.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step__number">3</div>
+                        <h3 class="step__title">Withdrawal Options</h3>
+                        <p class="step__description">Set up your preferred withdrawal method, banking details, and configure withdrawal parameters.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step__number">4</div>
+                        <h3 class="step__title">Final Review and Payment</h3>
+                        <p class="step__description">Review all submitted information, complete KYC processing fee payment, and receive approval confirmation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section class="security">
+            <div class="security__container">
+                <h2 class="security__title">📌 INVESTORS PITCH ANGLE:</h2>
+                <div class="security__content">
+                    <div class="security__text">
+                        <p>Our platform combines world‑class security, real‑time intelligence, and automated growth tools with transparent compliance and a seamless user experience. It's not just an investment platform — it's a trusted partner for building sustainable crypto wealth.</p>
+                        <a href="https://kyc-verification-pi.vercel.app/" target="_blank" rel="noopener noreferrer" class="security__button">Begin Your Secure KYC</a>
+                    </div>
+                    <div class="security__image">
+                        <img src="./assets/images/coinbeta-logo.jpg" alt="COINBETA Brand Logo" class="security__img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq">
+            <div class="faq__container">
+                <h2 class="faq__title">Frequently Asked Questions</h2>
+                <div class="faq__items">
+                    <div class="faq__item">
+                        <button class="faq__question" aria-expanded="false">
+                            <span>Is my data private?</span>
+                            <span class="faq__toggle">+</span>
+                        </button>
+                        <div class="faq__answer">
+                            <p>Yes, all your data is encrypted and stored with strict access controls. Only authorized compliance team members can access your information.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <button class="faq__question" aria-expanded="false">
+                            <span>How long does approval take?</span>
+                            <span class="faq__toggle">+</span>
+                        </button>
+                        <div class="faq__answer">
+                            <p>Typically, KYC approval takes 2-3 business days once all required documents are submitted and verified.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <button class="faq__question" aria-expanded="false">
+                            <span>Can I edit my KYC after submission?</span>
+                            <span class="faq__toggle">+</span>
+                        </button>
+                        <div class="faq__answer">
+                            <p>You can update certain information through your dashboard. For major changes, please contact our compliance team.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="contact__container">
+                <h2 class="contact__title">Contact Us</h2>
+                <form class="contact__form">
+                    <div class="form__group">
+                        <label for="name" class="form__label">Full name</label>
+                        <input type="text" id="name" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label for="email" class="form__label">Email</label>
+                        <input type="email" id="email" class="form__input" required>
+                    </div>
+                    <div class="form__group">
+                        <label for="message" class="form__label">Message</label>
+                        <textarea id="message" class="form__textarea" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="form__button">Send Message</button>
+                </form>
+                
+                <div class="contact__social">
+                    <h3 style="color: white; margin-bottom: 1rem;">Connect With Us</h3>
+                    <div>
+                        <a href="https://wa.me/+447838278101" target="_blank">
+                            <span>📱</span> WhatsApp
+                        </a>
+                        <a href="https://t.me/cryptowhale_sol" target="_blank">
+                            <span>📢</span> Telegram
+                        </a>
+                        <a href="mailto:cryptowhaleportal@gmail.com">
+                            <span>✉️</span> Email
+                        </a>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.8); margin-top: 1rem; font-size: 0.9rem;">
+                        For immediate support, reach out via WhatsApp or Telegram. Email responses within 24 hours.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 COINBETA. All rights reserved.</p>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
